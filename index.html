@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Permet au site d'être responsive (bien affiché sur mobile) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodExpert – Centre de Formation en Informatique</title>
+
+  <style>
+
+    /* ============================================================
+       RESET & VARIABLES GLOBALES
+       Ce bloc remet à zéro tous les marges/paddings par défaut
+       des navigateurs, et définit des "variables" réutilisables
+       partout dans la page avec var(--nom-variable)
+    ============================================================ */
+    * {
+      margin: 0;           /* supprime les marges par défaut */
+      padding: 0;          /* supprime les paddings par défaut */
+      box-sizing: border-box; /* le padding ne déborde pas du conteneur */
+    }
+
+    :root {
+      /* Couleurs principales */
+      --bleu-fonce:   #1a3c6b;   /* bleu marine principal */
+      --bleu-nuit:    #0d1f3c;   /* bleu très foncé (fond header/footer) */
+      --or:           #e8a020;   /* jaune/or pour les accents */
+      --vert:         #2ecc71;   /* vert pour les badges secondaires */
+      --gris-clair:   #f4f7fb;   /* fond des sections claires */
+      --texte:        #2c3e50;   /* couleur du texte principal */
+      --texte-gris:   #6b7a8d;   /* texte secondaire / sous-titres */
+      --blanc:        #ffffff;
+
+      /* Ombres réutilisables */
+      --ombre:        0 8px 32px rgba(26, 60, 107, 0.13);
+      --ombre-hover:  0 16px 48px rgba(26, 60, 107, 0.22);
+
+      /* Rayon des coins arrondis */
+      --rayon:        14px;
+
+      /* Police de caractères par défaut */
+      --police:       'Segoe UI', Arial, sans-serif;
+    }
+
+    /* Scroll fluide quand on clique sur un lien de navigation */
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--police);
+      color: var(--texte);
+      background: var(--gris-clair);
+    }
+
+
+    /* ============================================================
+       BARRE DE NAVIGATION (HEADER)
+       position: fixed = reste visible quand on scroll
+    ============================================================ */
+    header {
+      position: fixed;        /* colle en haut même en scrollant */
+      top: 0;
+      left: 0;
+      width: 100%;            /* prend toute la largeur */
+      z-index: 1000;          /* passe au-dessus de tout le reste */
+      background: rgba(13, 31, 60, 0.97); /* fond bleu nuit semi-transparent */
+      backdrop-filter: blur(10px);         /* flou derrière le header */
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between; /* logo à gauche, nav à droite */
+      height: 45px;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Logo texte "CodExpert" */
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--blanc);
+      letter-spacing: -0.5px;
+    }
+    /* La partie colorée en or dans le logo */
+    .logo span { color: var(--or); }
+
+    /* Conteneur des liens de navigation */
+    nav {
+      display: flex;
+      gap: 8px; /* espacement entre chaque lien */
+    }
+
+    /* Style de chaque lien de navigation */
+    nav a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;   /* supprime le soulignement */
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      transition: all 0.2s;   /* animation fluide au survol */
+    }
+
+    /* Lien survolé ou actif : fond doré */
+    nav a:hover,
+    nav a.active {
+      background: var(--or);
+      color: var(--bleu-nuit);
+    }
+
+
+    /* ============================================================
+       SECTION HERO (ACCUEIL)
+       C'est la première section visible, avec l'image de fond.
+
+       ⚠️  POUR METTRE TA PROPRE IMAGE DE FOND :
+       Remplace l'URL dans url('TON_IMAGE.jpg') ci-dessous.
+       Si l'image est dans le même dossier que ce fichier HTML,
+       tu peux écrire :  url('ma-photo.jpg')
+    ============================================================ */
+    #accueil {
+      min-height: 100vh;   /* prend toute la hauteur de l'écran */
+
+      /* FOND : dégradé sombre + image de fond empilés */
+      background:
+        linear-gradient(
+          135deg,
+          rgba(8, 17, 32, 0.62) 10%,     /* superposition sombre en haut */
+          rgba(21, 38, 61, 0.7) 100%   /* superposition bleue en bas */
+        ),
+        /* ↓↓↓ REMPLACE CETTE URL PAR TON IMAGE ↓↓↓ */
+        url('grpecod.jpeg')
+        center / cover no-repeat;
+        /* center = image centrée | cover = remplit tout | no-repeat = pas de répétition */
+
+      display: flex;
+      align-items: center;      /* centre verticalement le contenu */
+      justify-content: center;  /* centre horizontalement */
+      text-align: center;
+      padding: 120px 20px 80px; /* espace en haut pour le header fixe */
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Effet de fondu en bas de la section hero */
+    #accueil::after {
+      content: '';         /* pseudo-élément vide (juste pour le style) */
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(to top, var(--or), transparent);
+    }
+
+    /* Conteneur du texte au centre du hero */
+    .hero-content {
+      position: relative;
+      z-index: 1;          /* passe au-dessus de l'effet ::after */
+      max-width: 750px;
+    }
+
+    /* Petit badge orange en haut du hero */
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232, 160, 32, 0.18);
+      border: 1px solid rgba(232, 160, 32, 0.5);
+      color: var(--or);
+      padding: 6px 18px;
+      border-radius: 50px;    /* forme de pilule */
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Titre principal H1 */
+    .hero-content h1 {
+      /* clamp(min, préféré, max) = taille adaptative selon l'écran */
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--blanc);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+    /* Mot mis en valeur dans le titre */
+    .hero-content h1 span { color: var(--or); }
+
+    /* Paragraphe de description */
+    .hero-content p {
+      font-size: 1.18rem;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.75;
+      max-width: 580px;
+      margin: 0 auto 36px;
+    }
+
+    /* Conteneur des deux boutons */
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap; /* passe sur deux lignes sur petit écran */
+    }
+
+    /* Bouton principal (fond doré) */
+    .btn-principal {
+      background: var(--or);
+      color: var(--bleu-nuit);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.25s;
+      box-shadow: 0 4px 20px rgba(232, 160, 32, 0.45);
+    }
+    .btn-principal:hover {
+      transform: translateY(-2px); /* remonte légèrement au survol */
+      box-shadow: 0 8px 28px rgba(232, 160, 32, 0.55);
+      background: #f0b030;
+    }
+
+    /* Bouton secondaire (contour blanc) */
+    .btn-contour {
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      color: var(--blanc);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.25s;
+    }
+    .btn-contour:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: white;
+    }
+
+    /* Statistiques en bas du hero */
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      margin-top: 52px;
+      flex-wrap: wrap;
+    }
+    .stat { color: white; text-align: center; }
+    .stat .num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--or);
+      display: block;
+    }
+    .stat .lbl {
+      font-size: 0.82rem;
+      opacity: 0.7;
+      letter-spacing: 0.5px;
+    }
+
+
+    /* ============================================================
+       STYLES COMMUNS À TOUTES LES SECTIONS
+    ============================================================ */
+    section { padding: 90px 20px; }
+
+    /* Limite la largeur du contenu et le centre */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Petit label coloré au-dessus des titres de section */
+    .section-tag {
+      display: inline-block;
+      background: rgba(107, 75, 26, 0.1);
+      color: var(--bleu-fonce);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    /* Titre de section */
+    .section-title {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--bleu-nuit);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    /* Sous-titre de section */
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--texte-gris);
+      max-width: 550px;
+      line-height: 1.7;
+    }
+
+    /* Conteneur du titre + sous-titre */
+    .section-header { margin-bottom: 52px; }
+
+    /* Version centrée du header de section */
+    .section-header.center { text-align: center; }
+    .section-header.center .section-sub { margin: 0 auto; }
+
+    /* Petite barre décorative sous les titres */
+    .divider {
+      width: 52px;
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--or), var(--vert));
+      margin: 14px 0 20px;
+    }
+    /* Divider centré quand le header est centré */
+    .center .divider { margin-left: auto; margin-right: auto; }
+
+
+    /* ============================================================
+       SECTION GALERIE / SLIDER AUTOMATIQUE
+       Le slider défile tout seul grâce à l'animation CSS @keyframes.
+       Pas besoin de JavaScript !
+
+       ⚠️  POUR REMPLACER LES IMAGES DU SLIDER :
+       Dans le HTML plus bas, cherche les balises <img> dans
+       les div class="slide-card" et remplace les src="..."
+       par le chemin de tes propres images.
+       Exemple : src="photo-salle.jpg"
+    ============================================================ */
+    #galerie {
+      background: var(--bleu-nuit);
+      padding: 70px 0;
+      overflow: hidden;       /* cache ce qui dépasse sur les côtés */
+    }
+
+    /* Adaptations des couleurs pour le fond sombre */
+    #galerie .section-tag  { background: rgba(232, 160, 32, 0.15); color: var(--or); }
+    #galerie .section-title { color: white; }
+    #galerie .section-sub  { color: rgba(255, 255, 255, 0.6); }
+    #galerie .divider      { background: linear-gradient(90deg, var(--or), #e8502a); }
+    #galerie .section-header { padding: 0 20px; }
+
+    /* Conteneur qui cache les débordements */
+    .slider-wrapper {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      margin-top: 40px;
+    }
+
+    /* La piste qui contient toutes les cartes, elle défile horizontalement */
+    .slider-track {
+      display: flex;              /* cartes côte à côte */
+      gap: 20px;                  /* espace entre les cartes */
+      width: max-content;         /* prend la largeur nécessaire pour tout afficher */
+      padding: 10px 0 20px;
+      /* Animation : se déplace de droite à gauche en 22 secondes, en boucle */
+      animation: defiler 22s linear infinite;
+    }
+
+    /* Met le slider en pause quand la souris passe dessus */
+    .slider-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Définition de l'animation : translateX déplace l'élément sur l'axe horizontal */
+    /* On déplace de -50% car les cartes sont dupliquées (pour créer la boucle infinie) */
+    @keyframes defiler {
+      0%   { transform: translateX(0); }       /* position de départ */
+      100% { transform: translateX(-50%); }    /* position finale = retour au début */
+    }
+
+    /* Chaque carte individuelle du slider */
+    .slide-card {
+      width: 340px;          /* largeur fixe */
+      height: 220px;         /* hauteur fixe */
+      flex-shrink: 0;        /* empêche la carte de se rétrécir */
+      border-radius: var(--rayon);
+      overflow: hidden;      /* l'image ne dépasse pas les coins arrondis */
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    /* Agrandissement léger au survol */
+    .slide-card:hover {
+      transform: scale(1.04);
+      box-shadow: 0 12px 40px rgba(239, 142, 24, 0.5);
+    }
+
+    /* Image à l'intérieur de la carte */
+    .slide-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;   /* recadre l'image pour remplir sans déformer */
+      display: block;
+    }
+
+    /* Bande de texte en bas de chaque carte (dégradé sombre) */
+    .slide-card-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+      padding: 16px;
+      color: white;
+    }
+    .slide-card-overlay h4 { font-size: 0.95rem; font-weight: 700; }
+    .slide-card-overlay p  { font-size: 0.78rem; opacity: 0.8; }
+
+    /* Points de navigation décoratifs sous le slider */
+    .slider-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    /* Chaque point */
+    .point {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(227, 162, 10, 0.3);
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    /* Animation des points : ils s'allument à tour de rôle */
+    /* On utilise les pseudo-classes nth-child pour cibler chaque point */
+    /* Chaque point s'active pendant 3.7s (22s / 6 slides ≈ 3.7s) */
+    .point:nth-child(1) { animation: activer-point 22s 0s infinite; }
+    .point:nth-child(2) { animation: activer-point 22s 3.7s infinite; }
+    .point:nth-child(3) { animation: activer-point 22s 7.4s infinite; }
+    .point:nth-child(4) { animation: activer-point 22s 11.1s infinite; }
+    .point:nth-child(5) { animation: activer-point 22s 14.8s infinite; }
+    .point:nth-child(6) { animation: activer-point 22s 18.5s infinite; }
+
+    @keyframes activer-point {
+      0%   { background: var(--or); width: 26px; border-radius: 6px; }
+      16%  { background: var(--or); width: 26px; border-radius: 6px; }
+      17%  { background: rgba(255,255,255,0.3); width: 10px; border-radius: 50%; }
+      100% { background: rgba(255,255,255,0.3); width: 10px; border-radius: 50%; }
+    }
+
+
+  /* ============================================================
+   SECTION FORMATIONS (VERSION DYNAMIQUE)
+============================================================ */
+
+#formations {
+  background: var(--blanc);
+  padding: 80px 0;
+}
+
+/* Grille */
+.formations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 26px;
+  margin-top: 40px;
+}
+
+/* Carte */
+.formation-card {
+  background: #fff;
+  border-radius: var(--rayon);
+  padding: 32px 26px;
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+
+  transition: all 0.35s ease;
+  transform: translateY(0);
+}
+
+/* Fond animé subtil (très moderne) */
+.formation-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(26,60,107,0.06), transparent 60%);
+  transform: scale(0);
+  transition: transform 0.5s ease;
+}
+
+/* Barre du haut */
+.formation-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--or), var(--vert));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+/* Hover général */
+.formation-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+/* Activation effets hover */
+.formation-card:hover::before {
+  transform: scaleX(1);
+}
+
+.formation-card:hover::after {
+  transform: scale(1);
+}
+
+/* Icône */
+.formation-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 18px;
+
+  transition: all 0.3s ease;
+}
+
+/* Effet icône hover */
+.formation-card:hover .formation-icon {
+  transform: rotate(-6deg) scale(1.1);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Couleurs */
+.ic-web    { background: rgba(26, 60, 107, 0.12); }
+.ic-py     { background: rgba(46, 204, 113, 0.14); }
+.ic-office { background: rgba(232, 160, 32, 0.14); }
+.ic-sec    { background: rgba(231, 76, 60, 0.12); }
+
+/* Titre */
+.formation-card h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+  margin-bottom: 10px;
+}
+
+/* Texte */
+.formation-card p {
+  font-size: 0.92rem;
+  color: var(--texte-gris);
+  line-height: 1.7;
+}
+
+/* Badge */
+.tag {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 5px 14px;
+  border-radius: 999px;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+
+  background: linear-gradient(90deg, #f3f4f6, #e9eef5);
+  color: var(--bleu-fonce);
+
+  transition: all 0.3s ease;
+}
+
+.formation-card:hover .tag {
+  background: linear-gradient(90deg, var(--or), var(--vert));
+  color: white;
+  transform: translateX(4px);
+}
+
+/* ============================================================
+   SECTION ÉQUIPE
+============================================================ */
+
+#equipe {
+  background: var(--gris-clair);
+  padding: 60px 20px;
+}
+
+/* Grille de l'équipe - 3 colonnes fixes, centrées */
+.equipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 280px);
+  gap: 30px;
+  justify-content: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ---- Carte d'un membre ---- */
+.team-card {
+  background: #fff;
+  border-radius: 20px;
+  text-align: center;
+  position: relative;
+  /* ⚠️ PAS de overflow:hidden ici, sinon l'outline doré et l'effet hover sont coupés */
+  padding-bottom: 28px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 36px rgba(0, 59, 143, 0.15);
+}
+
+/* Fond bleu arrondi en haut de la carte */
+.team-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 130px; /* hauteur du bandeau bleu */
+  background: linear-gradient(135deg, #003b8f, #0056d6);
+  /* Coins hauts arrondis comme la carte, coins bas très arrondis pour la courbe */
+  border-radius: 20px 20px 60% 60% / 20px 20px 80px 80px;
+  z-index: 0;
+}
+
+/* ---- Avatar (photo ronde) ---- */
+.team-avatar {
+  width: 150px;
+  height: 150px;
+  margin: 28px auto 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #ffffff; /* contour blanc seulement */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---- Informations textuelles ---- */
+.team-info {
+  padding: 20px 20px 0;
+}
+
+.team-info h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--bleu-nuit);
+  margin: 0 0 8px;
+}
+
+.team-info p {
+  font-size: 0.83rem;
+  color: var(--texte-gris);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---- Badge spécialité ---- */
+.team-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, #003b8f, #2563a8);
+  color: white;
+  padding: 7px 16px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+
+    /* ============================================================
+       SECTION À PROPOS
+       Fond avec image et overlay sombre
+
+       ⚠️  POUR METTRE TA PROPRE IMAGE DE FOND :
+       Remplace l'URL dans url('...') ci-dessous
+    ============================================================ */
+    #apropos {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(9, 15, 24, 0.9) 0%,
+          rgba(13, 31, 60, 0.92) 100%
+        ),
+        /* ↓↓↓ REMPLACE CETTE URL PAR TON IMAGE ↓↓↓ */
+        url('travail.jpeg')
+        center / cover no-repeat;
+      color: rgb(255, 254, 254);
+    }
+
+    /* Couleurs adaptées pour le fond sombre */
+    #apropos .section-tag   { background: rgba(232, 160, 32, 0.2); color: var(--or); }
+    #apropos .section-title { color: white; }
+    #apropos .section-sub   { color: rgba(255, 255, 255, 0.75); max-width: 650px; }
+    #apropos .divider       { background: linear-gradient(90deg, var(--or), #e8502a); }
+
+    /* Grille 2 colonnes : texte | image */
+    .apropos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    /* Liste des points forts */
+    .apropos-features { display: grid; gap: 18px; margin-top: 36px; }
+
+    /* Chaque ligne : icône + texte */
+    .feature-item { display: flex; align-items: flex-start; gap: 14px; }
+
+    /* Carré avec l'icône */
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(232, 160, 32, 0.2);
+      border: 1px solid rgba(232, 160, 32, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0; /* ne rétrécit pas */
+    }
+
+    .feature-text h4 { color: white; font-size: 0.98rem; font-weight: 700; margin-bottom: 4px; }
+    .feature-text p  { color: rgba(255, 255, 255, 0.65); font-size: 0.87rem; line-height: 1.55; }
+
+    /* Encadré de la photo à droite */
+    .apropos-image-box {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+
+    /*
+      ⚠️  POUR METTRE TA PROPRE PHOTO DANS LA SECTION À PROPOS :
+      Dans le HTML ci-dessous, trouve la balise <img> dans
+      div class="apropos-image-box" et remplace le src="..."
+      par le chemin de ton image. Exemple : src="equipe.jpg"
+    */
+    .apropos-image-box img { width: 100%; display: block; }
+
+    /* Bande de statistiques superposée sur la photo */
+    .apropos-compteur {
+      position: absolute;
+      bottom: 22px; left: 22px; right: 22px;
+      background: rgba(13, 31, 60, 0.88);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .ctr-item { text-align: center; }
+    .ctr-item .num   { font-size: 1.6rem; font-weight: 800; color: var(--or); }
+    .ctr-item .lbl   { font-size: 0.73rem; color: rgba(255, 255, 255, 0.6); display: block; }
+
+
+    /* ============================================================
+       SECTION CONTACT
+    ============================================================ */
+    #contact { background: var(--gris-clair); }
+
+    /* Grille 2 colonnes : infos | formulaire */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Chaque ligne d'information (téléphone, email...) */
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 26px;
+      padding: 20px 22px;
+      background: var(--bleu-fonce);
+      border-radius: var(--rayon);
+      transition: box-shadow "0.9"s;
+    }
+    .contact-item:hover { box-shadow: var(--ombre); }
+
+    /* Carré icône */
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--bleu-fonce), #2563a8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .contact-item h4 {
+      font-size: 0.85rem;
+      color: var(--texte-gris);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .contact-item p { font-size: 0.98rem; color: var(--bleu-nuit); font-weight: 500; margin-top: 3px; }
+
+    /* Boîte du formulaire */
+    .contact-form {
+      background: var(--gris-clair);
+      border-radius: 18px;
+      padding: 36px 32px;
+      border: 1.5px solid #e8edf5;
+    }
+    .contact-form h3 { font-size: 1.3rem; font-weight: 700; color: var(--bleu-nuit); margin-bottom: 24px; }
+
+    /* Chaque groupe label + input */
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--texte);
+      margin-bottom: 7px;
+    }
+
+    /* Champs de saisie et zone de texte */
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1.5px solid #dde3ed;
+      font-family: var(--police);
+      font-size: 0.95rem;
+      color: var(--bleu-nuit);
+      background: var(--blanc);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    /* Effet de focus (quand on clique dans le champ) */
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--bleu-fonce);
+      box-shadow: 0 0 0 3px rgba(26, 60, 107, 0.09);
+    }
+
+    /* Zone de texte (textarea) */
+    .form-group textarea {
+      height: 130px;
+      resize: vertical; /* peut être redimensionnée verticalement seulement */
+    }
+
+    /* Bouton d'envoi du formulaire */
+    .btn-envoyer {
+      width: 100%;
+      padding: 14px;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--bleu-fonce), #2563a8);
+      color: white;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 4px 18px rgba(26, 60, 107, 0.3);
+    }
+    .btn-envoyer:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(26, 60, 107, 0.4);
+    }
+    /* Effet visuel au clic sur le bouton (pas de JS !) */
+    .btn-envoyer:active {
+      transform: scale(0.97);
+      background: linear-gradient(90deg, #1a7a4a, #2ecc71);
+    }
+
+
+    /* ============================================================
+       FOOTER (BAS DE PAGE)
+    ============================================================ */
+    footer {
+      background: var(--bleu-nuit);
+      color: rgba(255, 255, 255, 0.75);
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.9rem;
+    }
+    footer span { color: var(--or); font-weight: 600; }
+
+
+    /* ============================================================
+       RESPONSIVE – ADAPTATION SUR MOBILE
+       Ces règles s'appliquent uniquement quand la largeur
+       de l'écran est inférieure à 768px (tablette/mobile)
+    ============================================================ */
+    @media (max-width: 768px) {
+      /* Réduit le padding du header */
+      header { padding: 0 16px; }
+
+      /* Cache la navigation (pas de hamburger menu en CSS pur) */
+      nav { display: none; }
+
+      /* Passe les grilles à 1 colonne sur mobile */
+      .apropos-grid,
+      .contact-grid { grid-template-columns: 1fr; }
+
+      /* Réduit l'espace entre les stats */
+      .hero-stats { gap: 28px; }
+    }
+
+  </style>
+</head>
+<body>
+
+
+<!-- ================================================================
+     HEADER – BARRE DE NAVIGATION FIXE
+     Les liens href="#id" permettent de sauter à la section
+     correspondante grâce au scroll-behavior: smooth
+================================================================ -->
+<header>
+  <!-- Logo : "Cod" en blanc + "Expert" en doré -->
+  <div class="logo">Cod<span>Expert</span></div>
+
+  <!-- Liens de navigation -->
+  <nav>
+    <a href="#accueil" class="active">Accueil</a>
+    <a href="#formations">Formations</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#equipe">Équipe</a>
+    <a href="#apropos">À propos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+
+<!-- ================================================================
+     SECTION ACCUEIL (HERO)
+     ⚠️  Image de fond : modifiable dans le CSS ci-dessus,
+         dans la règle #accueil { background: ... url('ICI') }
+================================================================ -->
+<section id="accueil">
+  <div class="hero-content">
+
+    <!-- Badge décoratif -->
+    <div class="hero-badge">🎓 Centre de Formation Certifié</div>
+
+    <!-- Titre principal -->
+    <h1>Bienvenue chez <span>CodExpert</span></h1>
+
+    <!-- Description -->
+    <p>
+      CodExpert est un centre de formation spécialisé dans l'apprentissage
+      des compétences informatiques et numériques, conçu pour préparer
+      les talents de demain.
+    </p>
+
+    <!-- Boutons d'action -->
+    <div class="hero-btns">
+      <a href="#formations" class="btn-principal">Découvrir nos formations</a>
+      <a href="#contact"    class="btn-contour">Nous contacter</a>
+    </div>
+
+    <!-- Statistiques clés -->
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="num">500+</span>
+        <span class="lbl">Apprenants formés</span>
+      </div>
+      <div class="stat">
+        <span class="num">4</span>
+        <span class="lbl">Formations certifiantes</span>
+      </div>
+      <div class="stat">
+        <span class="num">95%</span>
+        <span class="lbl">Taux de satisfaction</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION GALERIE SLIDER
+     Le slider défile automatiquement grâce au CSS (@keyframes defiler).
+     Les cartes sont dupliquées pour créer un effet de boucle infinie.
+
+     ⚠️  POUR METTRE TES PROPRES IMAGES :
+     Remplace chaque  src="URL"  par le chemin de ton image.
+     Si ton image est dans le même dossier, écris :
+     src="nom-de-mon-image.jpg"
+
+     ATTENTION : les 6 cartes du bas sont des COPIES des 6 premières.
+     Si tu changes une image en haut, change la MÊME en bas aussi !
+================================================================ -->
+<section id="galerie">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">📸 Notre environnement</div>
+      <h2 class="section-title">Galerie CodExpert</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Découvrez nos salles de formation modernes et nos sessions d'apprentissage.</p>
+    </div>
+  </div>
+
+  <!-- Conteneur du slider -->
+  <div class="slider-wrapper">
+    <div class="slider-track">
+
+      <!-- ===== SLIDE 1 – ORIGINAL ===== -->
+      <!-- ⚠️ Remplace src="..." par ton image -->
+      <div class="slide-card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.ZTCWjaDaraZAu7iixt01yAHaE8?cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3"
+             alt="Salle informatique">
+        <div class="slide-card-overlay">
+          <h4>Salle Développement Web</h4>
+          <p>Équipée de 20 postes de travail</p>
+        </div>
+      </div>
+
+      <!-- ===== SLIDE 2 – ORIGINAL ===== -->
+      <!-- ⚠️ Remplace src="..." par ton image -->
+      <div class="slide-card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.y_IGa3usdccbZlHUia13DQHaE8?cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3"
+             alt="Formation Python">
+        <div class="slide-card-overlay">
+          <h4>Formation Python</h4>
+          <p>Apprentissage pratique en groupe</p>
+        </div>
+      </div>
+
+      <!-- ===== SLIDE 3 – ORIGINAL ===== -->
+      <!-- ⚠️ Remplace src="..." par ton image -->
+      <div class="slide-card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.eD0MQEvLIIlTAgcdZ5OEDgHaE7?cb=thfc1falcon2&w=1840&h=1224&rs=1&pid=ImgDetMain&o=7&rm=3"
+             alt="Session bureautique">
+        <div class="slide-card-overlay">
+          <h4>Session Bureautique</h4>
+          <p>Word, Excel, PowerPoint</p>
+        </div>
+      </div>
+
+      <!-- ===== SLIDE 4 – ORIGINAL ===== -->
+      <!-- ⚠️ Remplace src="..." par ton image -->
+      <div class="slide-card">
+        <img src="https://www.angelo.edu/live/image/gid/315/width/2000/height/1181/crop/1/src_region/0,0,4096,2419/52746_DSC_3915.rev.1681508219.jpg"
+             alt="Cybersécurité">
+        <div class="slide-card-overlay">
+          <h4>Atelier Cybersécurité</h4>
+          <p>Lab de sécurité informatique</p>
+        </div>
+      </div>
+
+      <!-- ===== SLIDE 5 – ORIGINAL ===== -->
+      <!-- ⚠️ Remplace src="..." par ton image -->
+      <div class="slide-card">
+        <img src="trvail.jpeg"
+             alt="Travail d'équipe">
+        <div class="slide-card-overlay">
+          <h4>Travail en Équipe</h4>
+          <p>Projets collaboratifs</p>
+        </div>
+      </div>
+
+      <!-- ===== SLIDE 6 – ORIGINAL ===== -->
+      <!-- ⚠️ Remplace src="..." par ton image -->
+      <div class="slide-card">
+        <img src="https://fairspace.fr/wp-content/uploads/2025/02/amenagement-bureaux-moderne-pro-1536x1022.jpg"
+             alt="Coding">
+        <div class="slide-card-overlay">
+          <h4>Espace Coding</h4>
+          <p>Environnement dédié au code</p>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           COPIES DES 6 SLIDES (pour la boucle infinie)
+           ⚠️  Si tu changes une image plus haut, fais la même
+               modification dans les copies ci-dessous !
+      ================================================================ -->
+
+      <!-- COPIE – SLIDE 1 -->
+      <div class="slide-card">
+        <img src="logo.jpeg"
+             alt="Salle informatique">
+        <div class="slide-card-overlay">
+          <h4>Salle Développement Web</h4>
+          <p>Équipée de 20 postes de travail</p>
+        </div>
+      </div>
+
+      <!-- COPIE – SLIDE 2 -->
+      <div class="slide-card">
+        <img src="travail.jpeg"
+             alt="Formation Python">
+        <div class="slide-card-overlay">
+          <h4>Formation Python</h4>
+          <p>Apprentissage pratique en groupe</p>
+        </div>
+      </div>
+
+      <!-- COPIE – SLIDE 3 -->
+      <div class="slide-card">
+        <img src="https://live.staticflickr.com/3807/9290288495_c445cd99dd_b.jpg"
+             alt="Session bureautique">
+        <div class="slide-card-overlay">
+          <h4>Session Bureautique</h4>
+          <p>Word, Excel, PowerPoint</p>
+        </div>
+      </div>
+
+      <!-- COPIE – SLIDE 4 -->
+      <div class="slide-card">
+        <img src="https://cdn.rivitmedia.com/wp-content/uploads/2023/10/computer-security-1024x756.jpg"
+             alt="Cybersécurité">
+        <div class="slide-card-overlay">
+          <h4>Atelier Cybersécurité</h4>
+          <p>Lab de sécurité informatique</p>
+        </div>
+      </div>
+
+      <!-- COPIE – SLIDE 5 -->
+      <div class="slide-card">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=80"
+             alt="Travail d'équipe">
+        <div class="slide-card-overlay">
+          <h4>Travail en Équipe</h4>
+          <p>Projets collaboratifs</p>
+        </div>
+      </div>
+
+      <!-- COPIE – SLIDE 6 -->
+      <div class="slide-card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&q=80"
+             alt="Coding">
+        <div class="slide-card-overlay">
+          <h4>Espace Coding</h4>
+          <p>Environnement dédié au code</p>
+        </div>
+      </div>
+
+    </div><!-- fin slider-track -->
+  </div><!-- fin slider-wrapper -->
+
+  <!-- Points de navigation décoratifs (6 points = 6 slides) -->
+  <div class="slider-controls">
+    <span class="point"></span>
+    <span class="point"></span>
+    <span class="point"></span>
+    <span class="point"></span>
+    <span class="point"></span>
+    <span class="point"></span>
+  </div>
+
+</section>
+
+
+<!-- ================================================================
+     SECTION FORMATIONS
+================================================================ -->
+<section id="formations">
+  <div class="container">
+
+    <!-- En-tête de section centré -->
+    <div class="section-header center">
+      <div class="section-tag">📚 Nos programmes</div>
+      <h2 class="section-title">Nos Formations</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Des formations adaptées aux besoins du marché numérique africain et international.</p>
+    </div>
+
+    <!-- Grille des cartes de formation -->
+    <div class="formations-grid">
+
+      <!-- Carte 1 : Développement Web -->
+      <div class="formation-card">
+        <div class="formation-icon ic-web">💻</div>
+        <h3>Développement Web</h3>
+        <p>Apprenez à créer des sites et applications web modernes avec HTML, CSS et JavaScript de zéro à l'expertise.</p>
+        <span class="tag">📅 5 mois</span>
+      </div>
+
+      <!-- Carte 2 : Python -->
+      <div class="formation-card">
+        <div class="formation-icon ic-py">🐍</div>
+        <h3>Programmation Python</h3>
+        <p>Maîtrisez Python pour l'automatisation, l'analyse de données et le développement d'applications robustes.</p>
+        <span class="tag">📅 2 mois</span>
+      </div>
+
+      <!-- Carte 3 : Bureautique -->
+      <div class="formation-card">
+        <div class="formation-icon ic-office">🖥️</div>
+        <h3>Bureautique Professionnelle</h3>
+        <p>Devenez expert de la suite Microsoft Office : Word, Excel, PowerPoint pour une meilleure productivité.</p>
+        <span class="tag">📅 2 mois</span>
+      </div>
+
+      <!-- Carte 4 : Cybersécurité -->
+      <div class="formation-card">
+        <div class="formation-icon ic-sec">🔒</div>
+        <h3>Cybersécurité</h3>
+        <p>Initiez-vous aux fondamentaux de la sécurité informatique pour protéger les systèmes et les données.</p>
+        <span class="tag">📅 8 mois</span>
+      </div>
+
+    </div><!-- fin formations-grid -->
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION ÉQUIPE
+     ⚠️  POUR AJOUTER UNE VRAIE PHOTO D'UN FORMATEUR :
+     - Dans le div class="team-avatar", supprime la div class="avatar-initials"
+     - Ajoute à la place :
+       <img src="photo-nom.jpg" alt="Prénom Nom"
+            style="width:100%; height:100%; object-fit:cover; object-position: top center;">
+     - Supprime aussi le ::after dans le CSS (la vague blanche)
+================================================================ -->
+<section id="equipe">
+  <div class="container">
+
+    <div class="section-header center">
+      <div class="section-tag">👨‍🏫 Notre équipe</div>
+      <h2 class="section-title">Équipe Pédagogique</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Nous sommes une équipe de développeurs passionnés par les technologies numériques et le développement de solutions innovantes.</p>
+    </div>
+<div class="equipe-grid">
+
+    <!-- Ibrahima Camara -->
+    <div class="team-card">
+       <div class="team-avatar">
+            <img src="codexpert3.jpeg" alt="Ibrahima Camara">
+      </div>=
+        <div class="team-info">
+            <h3>Ibrahima Camara</h3>
+            <p>Développeur web passionné par la création de sites modernes, responsives et adaptés aux besoins des utilisateurs.</p>
+            <span class="team-badge">💻 Développeur Web</span>
+        </div>
+    </div>
+
+    <!-- Fatou Laye Diop -->
+    <div class="team-card">
+         <div class="team-avatar">
+            <img src="codexpert1.jpeg" alt="Fatou laye diop">
+      </div>
+        <div class="team-info">
+            <h3>Fatou Laye Diop</h3>
+            <p>Développeuse web spécialisée dans la conception d'interfaces élégantes et l'amélioration de l'expérience utilisateur.</p>
+            <span class="team-badge">💻 Développeuse Web</span>
+        </div>
+    </div>
+
+    <!-- Samba Mbow -->
+    <div class="team-card">
+        <div class="team-avatar">
+            <img src="codexpert6.jpeg" alt="Samba mbow">
+      </div>
+        <div class="team-info">
+            <h3>Samba Mbow</h3>
+            <p>Développeur web motivé, spécialisé dans la création de solutions numériques simples et performantes.</p>
+            <span class="team-badge">💻 Développeur Web</span>
+        </div>
+    </div>
+
+    <!-- Marietou Faye -->
+    <div class="team-card">
+         <div class="team-avatar">
+            <img src="codexpert4.jpeg" alt="Marietou faye">
+      </div>
+        <div class="team-info">
+            <h3>Marietou Faye</h3>
+            <p>Développeuse web passionnée par le design web et la réalisation d'interfaces intuitives et modernes.</p>
+            <span class="team-badge">💻 Développeuse Web</span>
+        </div>
+    </div>
+
+    <!-- Sidy Chérif Dia -->
+    <div class="team-card">
+        <div class="team-avatar">
+            <img src="codexpert7.jpeg" alt="Sidy Chérif Dia ">
+      </div>
+        <div class="team-info">
+            <h3>Sidy Chérif Dia</h3>
+            <p>Développeur web impliqué dans la conception et le développement de projets web modernes et dynamiques.</p>
+            <span class="team-badge">💻 Développeur Web</span>
+        </div>
+    </div>
+
+    <!-- Aïssatou Kane Bangoura -->
+    <div class="team-card">
+        <div class="team-avatar">
+            <img src="codexpert2.jpeg" alt="Aïssatou Kane Bangoura ">
+        </div>
+        <div class="team-info">
+            <h3>Aïssatou Kane Bangoura</h3>
+            <p>Développeuse web créative, passionnée par la conception de sites attractifs et accessibles à tous.</p>
+            <span class="team-badge">💻 Développeuse Web</span>
+        </div>
+    </div>
+
+</div>
+</section>
+
+
+<!-- ================================================================
+     SECTION À PROPOS
+     ⚠️  Image de fond : modifiable dans le CSS, règle #apropos { background: ... }
+     ⚠️  Photo de l'équipe : remplace le src de la balise <img> ci-dessous
+================================================================ -->
+<section id="apropos">
+  <div class="container">
+    <div class="apropos-grid">
+
+      <!-- Colonne gauche : texte -->
+      <div>
+        <div class="section-header">
+          <div class="section-tag">🏢 Qui sommes-nous</div>
+          <h2 class="section-title">À Propos de CodExpert</h2>
+          <div class="divider"></div>
+          <p class="section-sub">CodExpert accompagne les étudiants dans leur apprentissage des technologies informatiques grâce à une équipe pédagogique qualifiée et des formations adaptées aux besoins du marché.</p>
+        </div>
+
+        <!-- Liste des points forts -->
+        <div class="apropos-features">
+
+          <div class="feature-item">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-text">
+              <h4>Formation pratique et orientée emploi</h4>
+              <p>Nos programmes sont conçus avec les entreprises locales pour garantir une insertion professionnelle rapide.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">🌍</div>
+            <div class="feature-text">
+              <h4>Ancré dans le contexte africain</h4>
+              <p>Nous adaptons nos formations aux réalités et opportunités du marché numérique sénégalais.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">📜</div>
+            <div class="feature-text">
+              <h4>Certifications reconnues</h4>
+              <p>Obtenez des certificats valorisants à la fin de chaque formation pour booster votre CV.</p>
+            </div>
+          </div>
+
+        </div><!-- fin apropos-features -->
+      </div><!-- fin colonne gauche -->
+
+      <!-- Colonne droite : photo -->
+      <div class="apropos-image-box">
+        <!--
+          ⚠️  POUR METTRE TA PROPRE PHOTO ICI :
+          Remplace le src ci-dessous par le chemin de ton image.
+          Exemple : src="salle-formation.jpg"
+        -->
+        <img src="grpecod.jpeg"
+             alt="Étudiants en formation">
+
+        <!-- Bande de chiffres superposée sur la photo -->
+       <div class="apropos-compteur">
+  <div class="ctr-item">
+    <div class="num">2019</div>
+    <span class="lbl">Année de création</span>  
+  </div>
+
+  <div class="ctr-item">
+    <div class="num">6</div>
+    <span class="lbl">Développeurs Web</span>
+  </div>
+
+  <div class="ctr-item">
+    <div class="num">Dakar</div>
+    <span class="lbl">Sénégal</span>
+  </div>
+  </div>
+      </div><!-- fin apropos-image-box -->
+    </div><!-- fin apropos-grid -->
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION CONTACT
+================================================================ -->
+<section id="contact">
+  <div class="container">
+
+    <div class="section-header center">
+      <div class="section-tag">📬 Nous rejoindre</div>
+      <h2 class="section-title">Contactez-nous</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Une question sur nos formations ? Envoyez-nous un message, nous répondons sous 24h.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- Colonne gauche : informations de contact -->
+      <div class="contact-info">
+
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Téléphone</h4>
+            <p>+221 33 980 64 97</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>contact@codexpert.sn</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Adresse</h4>
+            <p>Dakar, Sénégal</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Horaires</h4>
+            <p>Lun – Sam, 8h00 – 18h00</p>
+          </div>
+        </div>
+
+      </div><!-- fin contact-info -->
+
+      <!-- Colonne droite : formulaire de contact -->
+      <div class="contact-form">
+        <h3>Envoyer un message</h3>
+
+        <!-- Champ nom -->
+        <div class="form-group">
+          <label for="nom">Nom complet</label>
+          <input type="text" id="nom" name="nom" placeholder="Votre nom et prénom">
+        </div>
+
+        <!-- Champ email -->
+        <div class="form-group">
+          <label for="email">Adresse email</label>
+          <input type="email" id="email" name="email" placeholder="votre@email.com">
+        </div>
+
+        <!-- Zone de message -->
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Décrivez votre demande ou question..."></textarea>
+        </div>
+
+        <!-- Bouton d'envoi (l'effet :active dans le CSS change la couleur au clic) -->
+        <button class="btn-envoyer" type="submit">
+          Envoyer le message
+        </button>
+
+      </div><!-- fin contact-form -->
+    </div><!-- fin contact-grid -->
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER – PIED DE PAGE
+================================================================ -->
+<footer>
+  <p>© 2026 <span>CodExpert</span> – Centre de Formation en Informatique &nbsp;|&nbsp; Dakar, Sénégal &nbsp;|&nbsp; contact@codexpert.sn</p>
+</footer>
+
+
+</body>
+</html>
